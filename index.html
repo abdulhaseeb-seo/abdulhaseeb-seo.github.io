@@ -288,6 +288,14 @@
   .brief-out.show{display:block}
   .brief-out pre{white-space:pre-wrap;font-family:var(--font-body);font-size:.9rem;margin:0 0 12px;color:var(--ink)}
   .brief-actions{display:flex;flex-wrap:wrap;gap:10px}
+  .form-status{display:none;border-radius:14px;padding:16px 18px;font-size:.95rem;line-height:1.55;margin-top:2px}
+  .form-status.show{display:block}
+  .form-status.success{background:#eaf7ee;border:1px solid #b9dfc2;color:#14532d}
+  .form-status.error{background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d}
+  .form-status b{display:block;margin-bottom:4px;font-family:var(--font-display)}
+  .form-status a{font-weight:700;text-decoration:underline;color:inherit}
+  .form-note{margin:0;font-size:.86rem;color:var(--muted)}
+  .btn[disabled]{opacity:.65;cursor:wait}
 
   footer{padding:36px 0 40px;border-top:1px solid var(--line);margin-top:64px;background:var(--bg-soft)}
   .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px;margin-bottom:26px}
@@ -1363,7 +1371,7 @@
         <div class="contact-facts">
           <div class="fact">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-            <div><b>Email</b><span><span class="ph">Email address — to be added</span><br>Fastest for project enquiries and audits.</span></div>
+            <div><b>Email</b><span><a href="mailto:abhaseeb070@gmail.com">abhaseeb070@gmail.com</a><br>Fastest for project enquiries and audits.</span></div>
           </div>
           <div class="fact">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg>
@@ -1386,15 +1394,15 @@
 
       <form class="brief" id="briefForm">
         <div class="two">
-          <label>Full name
-            <input type="text" id="fName" placeholder="e.g. Ahmed Khan" autocomplete="name" />
+          <label>Full Name
+            <input type="text" id="fName" placeholder="e.g. Ahmed Khan" autocomplete="name" required />
           </label>
-          <label>Email address
-            <input type="email" id="fEmail" placeholder="you@company.com" autocomplete="email" />
+          <label>Email Address
+            <input type="email" id="fEmail" placeholder="you@company.com" autocomplete="email" required />
           </label>
         </div>
         <div class="two">
-          <label>Company / business name
+          <label>Company / Business Name
             <input type="text" id="fCompany" placeholder="e.g. Khan Home Services" autocomplete="organization" />
           </label>
           <label>Website URL
@@ -1402,7 +1410,7 @@
           </label>
         </div>
         <div class="two">
-          <label>Service required
+          <label>Service Required
             <select id="fService">
               <option>SEO</option>
               <option>Google Ads</option>
@@ -1411,7 +1419,7 @@
               <option>Not sure yet — advise me</option>
             </select>
           </label>
-          <label>Project budget (optional)
+          <label>Project Budget (optional)
             <select id="fBudget">
               <option>Prefer to discuss</option>
               <option>Under $500 / month</option>
@@ -1422,15 +1430,18 @@
             </select>
           </label>
         </div>
-        <label>Message / project details
-          <textarea id="fGoal" placeholder="Tell me about your business, your market, and what you're trying to achieve…"></textarea>
+        <label>Message / Project Details
+          <textarea id="fGoal" placeholder="Tell me about your business, your market, and what you're trying to achieve…" required></textarea>
         </label>
-        <button class="btn" type="submit">Create my enquiry</button>
+        <button class="btn" type="submit" id="submitBtn">Send Enquiry</button>
+        <p class="form-note">Submitting sends your enquiry directly to <a href="mailto:abhaseeb070@gmail.com" style="color:var(--accent);font-weight:700;text-decoration:none">abhaseeb070@gmail.com</a>. Prefer WhatsApp? Tap “Chat on WhatsApp” above, or use the “Send by WhatsApp” option that appears with your enquiry summary after submitting.</p>
+        <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
         <div class="brief-out" id="briefOut" aria-live="polite">
           <pre id="briefText"></pre>
+          <p style="margin:0 0 10px;font-size:.88rem;color:var(--muted);font-weight:700">Other ways to send this enquiry:</p>
           <div class="brief-actions">
-            <a class="btn btn-sm" id="mailBtn" href="#/contact">Send by email</a>
             <a class="btn btn-ghost btn-sm" id="waBtn" href="https://wa.me/923104483357" target="_blank" rel="noopener">Send by WhatsApp</a>
+            <a class="btn btn-ghost btn-sm" id="mailBtn" href="mailto:abhaseeb070@gmail.com">Send by Email</a>
             <button class="btn btn-ghost btn-sm" type="button" id="copyBtn">Copy enquiry</button>
             <button class="btn btn-ghost btn-sm" type="button" id="dlBtn">Download as .txt</button>
           </div>
@@ -1485,7 +1496,7 @@
         <h4>Contact</h4>
         <ul>
           <li><a href="#/contact">Lahore, Pakistan</a></li>
-          <li><a href="#/contact">Email — see contact page</a></li>
+          <li><a href="mailto:abhaseeb070@gmail.com">Email: abhaseeb070@gmail.com</a></li>
           <li><a href="https://wa.me/923104483357" target="_blank" rel="noopener">WhatsApp: +92-310-4483357</a></li>
           <li><a href="https://www.linkedin.com/in/abhaseeb07/" target="_blank" rel="noopener">LinkedIn: /in/abhaseeb07</a></li>
         </ul>
@@ -1618,7 +1629,7 @@
   if(lightbox) lightbox.addEventListener('click', function(e){ if(e.target===lightbox) closeLightbox(); });
   document.addEventListener('keydown', function(e){ if(e.key==='Escape' && lightbox.classList.contains('open')) closeLightbox(); });
 
-  /* ---------- Contact form: builds a ready-to-send enquiry ---------- */
+  /* ---------- Contact form: sends directly via FormSubmit AJAX ---------- */
   var form=document.getElementById('briefForm');
   if(form){
     var out=document.getElementById('briefOut'),
@@ -1626,32 +1637,80 @@
         note=document.getElementById('copyNote'),
         mailBtn=document.getElementById('mailBtn'),
         waBtn=document.getElementById('waBtn'),
+        statusEl=document.getElementById('formStatus'),
+        submitBtn=document.getElementById('submitBtn'),
         lastBrief='';
+    function showStatus(type, title, bodyHtml){
+      if(!statusEl) return;
+      statusEl.className='form-status show '+type;
+      statusEl.innerHTML='<b></b><span></span>';
+      statusEl.querySelector('b').textContent=title;
+      statusEl.querySelector('span').innerHTML=bodyHtml;
+      statusEl.scrollIntoView({behavior: reduce?'auto':'smooth', block:'nearest'});
+    }
     form.addEventListener('submit',function(e){
       e.preventDefault();
+      if(form.checkValidity && !form.checkValidity()){ if(form.reportValidity) form.reportValidity(); return; }
       function v(id){ var el=document.getElementById(id); return el ? el.value.trim() : ''; }
-      var name=v('fName')||'(not provided)';
-      var email=v('fEmail')||'(not provided)';
-      var company=v('fCompany')||'(not provided)';
-      var site=v('fSite')||'(not provided)';
+      var nameRaw=v('fName');
+      var emailRaw=v('fEmail');
+      var companyRaw=v('fCompany');
+      var siteRaw=v('fSite');
+      var goalRaw=v('fGoal');
+      var name=nameRaw||'(not provided)';
+      var email=emailRaw||'(not provided)';
+      var company=companyRaw||'(not provided)';
+      var site=siteRaw||'(not provided)';
       var svc=document.getElementById('fService').value;
       var budget=document.getElementById('fBudget').value;
-      var goal=v('fGoal')||'(not provided)';
+      var goal=goalRaw||'(not provided)';
       lastBrief='PROJECT ENQUIRY — for Abdul Haseeb, Digital Marketing Specialist\n'
         +'----------------------------------------------------------\n'
-        +'Full name: '+name+'\n'
-        +'Email: '+email+'\n'
-        +'Company / business: '+company+'\n'
-        +'Website: '+site+'\n'
-        +'Service required: '+svc+'\n'
-        +'Project budget: '+budget+'\n'
-        +'Message / project details:\n'+goal+'\n';
+        +'Full Name: '+name+'\n'
+        +'Email Address: '+email+'\n'
+        +'Company / Business Name: '+company+'\n'
+        +'Website URL: '+site+'\n'
+        +'Service Required: '+svc+'\n'
+        +'Project Budget: '+budget+'\n'
+        +'Message / Project Details:\n'+goal+'\n';
       pre.textContent=lastBrief;
       if(waBtn) waBtn.setAttribute('href','https://wa.me/923104483357?text='+encodeURIComponent(lastBrief));
-      mailBtn.setAttribute('href','mailto:?subject='+encodeURIComponent('Project enquiry — '+svc+' ('+name+')')+'&body='+encodeURIComponent(lastBrief));
+      if(mailBtn) mailBtn.setAttribute('href','mailto:abhaseeb070@gmail.com?subject='+encodeURIComponent('New Portfolio Lead - '+name)+'&body='+encodeURIComponent(lastBrief));
       out.classList.add('show');
-      note.textContent='Your enquiry is ready. Tap "Send by email" to open it in your email app addressed and filled in — or copy / download it and send it by WhatsApp or LinkedIn.';
-      out.scrollIntoView({behavior: reduce?'auto':'smooth', block:'nearest'});
+      note.textContent='';
+      if(statusEl){ statusEl.className='form-status'; statusEl.innerHTML=''; }
+      var originalBtnText=submitBtn ? submitBtn.textContent : 'Send Enquiry';
+      if(submitBtn){ submitBtn.disabled=true; submitBtn.textContent='Sending…'; }
+      var payload={
+        '_subject':'New Portfolio Lead - '+name,
+        '_template':'table',
+        '_captcha':'false',
+        'name':nameRaw,
+        'email':emailRaw,
+        'Full Name':name,
+        'Email Address':email,
+        'Company/Business Name':company,
+        'Website URL':site,
+        'Service Required':svc,
+        'Project Budget':budget,
+        'Message / Project Details':goal
+      };
+      fetch('https://formsubmit.co/ajax/abhaseeb070@gmail.com',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify(payload)
+      }).then(function(res){
+        if(!res.ok) throw new Error('FormSubmit request failed: '+res.status);
+        return res.json().catch(function(){ return {}; });
+      }).then(function(){
+        showStatus('success','Thank you — your enquiry has been sent!','Your message has been delivered to <a href="mailto:abhaseeb070@gmail.com">abhaseeb070@gmail.com</a>. Abdul Haseeb will get back to you soon. You can also reach him instantly on WhatsApp using the option below.');
+        if(note) note.textContent='Sent successfully. Keep a copy below if you need it, or follow up on WhatsApp.';
+        if(submitBtn){ submitBtn.textContent='Enquiry Sent ✓'; setTimeout(function(){ submitBtn.disabled=false; submitBtn.textContent=originalBtnText; },4000); }
+      }).catch(function(){
+        showStatus('error','Sorry — your enquiry couldn\u2019t be sent.','Something went wrong while sending. Please try again, email directly at <a href="mailto:abhaseeb070@gmail.com">abhaseeb070@gmail.com</a>, or use the <a href="https://wa.me/923104483357" target="_blank" rel="noopener">Send by WhatsApp</a> option below — your filled enquiry is ready there.');
+        if(note) note.textContent='Your enquiry wasn\u2019t lost — use “Send by WhatsApp” below to send the same details instantly.';
+        if(submitBtn){ submitBtn.disabled=false; submitBtn.textContent=originalBtnText; }
+      });
     });
     document.getElementById('copyBtn').addEventListener('click',function(){
       if(!lastBrief) return;
